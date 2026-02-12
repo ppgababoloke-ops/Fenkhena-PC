@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Fenkhena 💖</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+html,body{
+  height:100%;
+  overflow:hidden;
+  font-family:'Segoe UI',sans-serif;
+  background:black;
+  color:white;
+}
+
+/* Floating Hearts */
+.heart{
+  position:fixed;
+  bottom:-20px;
+  font-size:18px;
+  opacity:.35;
+  animation:floatUp linear infinite;
+  pointer-events:none;
+  z-index:0;
+}
+@keyframes floatUp{
+  from{transform:translateY(0)}
+  to{transform:translateY(-120vh)}
+}
+
+/* INTRO */
+#intro{
+  position:fixed;
+  inset:0;
+  background:black;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  z-index:9999;
+}
+#intro h2{font-size:1rem;letter-spacing:4px;opacity:.7}
+#intro h1{
+  font-size:3rem;
+  color:#ff004c;
+  letter-spacing:6px;
+  margin:10px 0 30px 0;
+}
+#startBtn{
+  padding:18px 45px;
+  font-size:1.3rem;
+  border:none;
+  border-radius:999px;
+  background:white;
+  color:#ff004c;
+  cursor:pointer;
+  transition:.3s;
+}
+#startBtn:hover{transform:scale(1.1)}
+
+/* SLIDER */
+#slider{
+  display:flex;
+  width:600vw;
+  height:100vh;
+  transition:1.2s ease;
+  position:relative;
+  z-index:1;
+}
+.slide{
+  width:100vw;
+  height:100vh;
+  flex-shrink:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:40px;
+}
+.slide img,
+.slide video{
+  width:320px;
+  max-width:90%;
+  border-radius:20px;
+  margin-top:25px;
+  box-shadow:0 20px 60px rgba(0,0,0,.6);
+}
+
+/* GLOWING VERSE */
+.verse-slide p{
+  font-size:2rem;
+  line-height:1.6;
+  max-width:800px;
+  text-shadow:0 0 10px #ff8ec7,
+              0 0 20px #ff5f9e,
+              0 0 40px rgba(255,95,158,.7);
+}
+
+/* Final slide */
+.final{
+  background:linear-gradient(135deg,#ff5f9e,#ff9a9e);
+}
+.final h1{font-size:1.7rem}
+.final h2{font-size:1.2rem;margin-top:10px}
+#counter{margin:15px 0 10px 0;font-size:1rem}
+
+.button-row{
+  display:flex;
+  gap:25px;
+  margin-top:15px;
+  margin-bottom:80px;
+}
+button{
+  padding:12px 30px;
+  font-size:1rem;
+  border:none;
+  border-radius:999px;
+  cursor:pointer;
+  transition:.3s;
+}
+#yesBtn{background:white;color:#ff5f9e}
+#noBtn{background:rgba(255,255,255,.9);color:#333}
+
+/* Explosion Screen */
+#yesExplosion{
+  position:fixed;
+  inset:0;
+  background:radial-gradient(circle,#ff5f9e,#000);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  opacity:0;
+  pointer-events:none;
+  transition:1s;
+  z-index:9998;
+}
+#yesExplosion.show{
+  opacity:1;
+  pointer-events:auto;
+}
+#yesExplosion h1{
+  font-size:3.5rem;
+  text-shadow:0 0 25px white;
+}
+
+/* CONFETTI */
+.confetti{
+  position:fixed;
+  font-size:24px;
+  pointer-events:none;
+  z-index:9997;
+  animation:confettiMove 1.5s ease-out forwards;
+}
+@keyframes confettiMove{
+  to{
+    transform:translate(var(--x), var(--y));
+    opacity:0;
+  }
+}
+
+/* Falling petals */
+.fall{
+  position:fixed;
+  top:-20px;
+  font-size:20px;
+  animation:fall linear forwards;
+  z-index:9996;
+}
+@keyframes fall{
+  to{transform:translateY(120vh)}
+}
+</style>
+</head>
+<body>
+
+<!-- Floating Hearts -->
+<script>
+for(let i=0;i<30;i++){
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerText="💘";
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration=8+Math.random()*8+"s";
+  document.body.appendChild(h);
+}
+</script>
+
+<!-- INTRO -->
+<div id="intro">
+  <h2>A Paseka Production</h2>
+  <h1>FENKHENA</h1>
+  <button id="startBtn">▶ Start</button>
+</div>
+
+<!-- SLIDER -->
+<div id="slider">
+
+  <div class="slide">
+    <h1>Hi Fenkhena 😍</h1>
+    <p>
+      Love is what brought us together.
+      Not social media.
+      Not coincidence.
+      Just the same place… same time ❤️
+    </p>
+    <img src="photo1.jpg">
+  </div>
+
+  <div class="slide verse-slide">
+    <p>
+      “To everything there is a season,
+      and a time to every purpose under heaven.”
+      – Ecclesiastes 3:1 🤍
+    </p>
+    <img src="photo2.jpg">
+  </div>
+
+  <div class="slide">
+    <h1>We share food 🍽️</h1>
+    <img src="photo3.jpg">
+  </div>
+
+  <div class="slide">
+    <h1>We share smiles 😊</h1>
+    <img src="photo4.jpg">
+  </div>
+
+  <div class="slide">
+    <h1>We share the Gospel ✝️</h1>
+    <video autoplay muted loop playsinline>
+      <source src="video5.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <div class="slide final">
+
+    <img src="photo6.jpg">
+
+    <h1>So why not continue sharing…</h1>
+    <h1>And creating memories together on the 14th?</h1>
+    <h2>Please be my Valentine ❤️</h2>
+
+    <div id="counter"></div>
+
+    <div class="button-row">
+      <button id="yesBtn">Yes ❤️</button>
+      <button id="noBtn">No</button>
+    </div>
+
+  </div>
+
+</div>
+
+<div id="yesExplosion">
+  <h1>There was never another answer 💖</h1>
+  <p style="margin-top:20px;">Happy Valentine’s Day, my love.</p>
+</div>
+
+<audio id="bgMusic" loop>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+/* Counter */
+const start=new Date("2025-01-10");
+const today=new Date();
+const days=Math.floor((today-start)/(1000*60*60*24));
+document.getElementById("counter").innerText =
+  `We've been making memories for ${days} days 💕`;
+
+/* Start Experience */
+let index=0;
+let slideInterval;
+const slider=document.getElementById("slider");
+const music=document.getElementById("bgMusic");
+
+document.getElementById("startBtn").addEventListener("click",()=>{
+  music.volume=0.5;
+  music.play();
+  document.getElementById("intro").style.display="none";
+
+  slideInterval=setInterval(()=>{
+    index++;
+    if(index>=6) return;
+    slider.style.transform=`translateX(-${index*100}vw)`;
+  },5000);
+});
+
+/* Shrink No / Grow Yes (RESTORED) */
+let scaleNo=1;
+let scaleYes=1;
+
+const noBtn=document.getElementById("noBtn");
+const yesBtn=document.getElementById("yesBtn");
+
+noBtn.addEventListener("mouseover",()=>{
+  scaleNo -= 0.1;
+  scaleYes += 0.1;
+
+  if(scaleNo < 0.3) scaleNo = 0.3;
+
+  noBtn.style.transform = `scale(${scaleNo})`;
+  yesBtn.style.transform = `scale(${scaleYes})`;
+});
+
+/* YES CLICK = CONFETTI */
+yesBtn.addEventListener("click",()=>{
+
+  /* Fireworks burst */
+  for(let i=0;i<120;i++){
+    const conf=document.createElement("div");
+    conf.className="confetti";
+    conf.innerText="🎆";
+
+    conf.style.left="50vw";
+    conf.style.top="50vh";
+
+    const x=(Math.random()*900-450)+"px";
+    const y=(Math.random()*700-350)+"px";
+
+    conf.style.setProperty("--x", x);
+    conf.style.setProperty("--y", y);
+
+    document.body.appendChild(conf);
+
+    setTimeout(()=>conf.remove(),1500);
+  }
+
+  /* Falling petals */
+  for(let i=0;i<120;i++){
+    const el=document.createElement("div");
+    el.className="fall";
+    el.innerText=Math.random()>0.5?"🌹":"✨";
+    el.style.left=Math.random()*100+"vw";
+    el.style.animationDuration=3+Math.random()*3+"s";
+    document.body.appendChild(el);
+
+    setTimeout(()=>el.remove(),6000);
+  }
+
+  /* Show explosion slightly after */
+  setTimeout(()=>{
+    document.getElementById("yesExplosion").classList.add("show");
+  },600);
+
+});
+</script>
+
+</body>
+</html>
